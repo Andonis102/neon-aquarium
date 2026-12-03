@@ -129,9 +129,20 @@ function addFish() {
   fish.style.animationDuration = (8 + Math.random() * 8) + "s";
 
   aquarium.appendChild(fish);
+  saveAquarium();
 
   document.getElementById("message").innerText =
     "A new fish joined your aquarium!";
+}
+
+function saveAquarium() {
+    const fishData = [...aquarium.querySelectorAll(".fish")].map(fish => ({
+        type: fish.innerText,
+        top: fish.style.top,
+        duration: fish.style.animationDuration
+    }));
+
+    localStorage.setItem("neonAquariumFish", JSON.stringify(fishData));
 }
 
 function feedFish() {
@@ -160,11 +171,29 @@ for (let i = 0; i < 25; i++) {
   bubble.style.animationDelay = Math.random() * 7 + "s";
   aquarium.appendChild(bubble);
 }
+function restoreAquarium() {
+    const savedFish = JSON.parse(
+        localStorage.getItem("neonAquariumFish") || "[]"
+    );
 
+    if (savedFish.length > 0) {
+        savedFish.forEach(data => {
+            const fish = document.createElement("div");
+            fish.className = "fish";
+            fish.innerText = data.type;
+            fish.style.top = data.top;
+            fish.style.animationDuration = data.duration;
+            aquarium.appendChild(fish);
+        });
+    } else {
+        addFish();
+        addFish();
+        addFish();
+    }
+}
 // Start with three fish
-addFish();
-addFish();
-addFish();
+restoreAquarium();
+
 
 </script>
 
