@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neon Aquarium</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #020817;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+h1 {
+  color: #42eaff;
+  text-shadow: 0 0 20px #00cfff;
+  padding: 20px;
+}
+
+.aquarium {
+  height: 65vh;
+  min-height: 350px;
+  max-width: 1100px;
+  margin: auto;
+  position: relative;
+  overflow: hidden;
+  border: 3px solid #00cfff;
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at 50% 100%, #075a83, transparent 65%),
+    linear-gradient(#03152f, #064c73, #03152f);
+  box-shadow: 0 0 30px #00cfff;
+}
+
+.fish {
+  position: absolute;
+  font-size: 42px;
+  animation: swim 12s linear infinite;
+  filter: drop-shadow(0 0 10px cyan);
+}
+
+@keyframes swim {
+  from { left: -100px; }
+  to { left: 110%; }
+}
+
+.bubble {
+  position: absolute;
+  bottom: -30px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #7df5ff;
+  border-radius: 50%;
+  animation: rise 7s linear infinite;
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(-75vh);
+    opacity: 0;
+  }
+}
+
+button {
+  margin: 20px 8px;
+  padding: 14px 25px;
+  border: 1px solid cyan;
+  border-radius: 12px;
+  background: #062c48;
+  color: #65f5ff;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 0 12px cyan;
+}
+
+button:hover {
+  background: #08749a;
+}
+
+.coral {
+  position: absolute;
+  bottom: 5px;
+  font-size: 65px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>NEON AQUARIUM</h1>
+<p>Welcome to your underwater world</p>
+
+<div class="aquarium" id="aquarium">
+
+  <div class="coral" style="left:5%">🪸</div>
+  <div class="coral" style="left:25%">🌿</div>
+  <div class="coral" style="right:15%">🪸</div>
+  <div class="coral" style="right:2%">🌿</div>
+
+</div>
+
+<button onclick="addFish()">Add Fish</button>
+<button onclick="feedFish()">Feed Fish</button>
+
+<p id="message">Your aquarium is ready!</p>
+
+<script>
+
+const aquarium = document.getElementById("aquarium");
+
+function addFish() {
+  const fish = document.createElement("div");
+  fish.className = "fish";
+
+  const fishTypes = ["🐠", "🐟", "🐡", "🦈"];
+  fish.innerText =
+    fishTypes[Math.floor(Math.random() * fishTypes.length)];
+
+  fish.style.top = Math.random() * 70 + "%";
+  fish.style.animationDuration = (8 + Math.random() * 8) + "s";
+
+  aquarium.appendChild(fish);
+
+  document.getElementById("message").innerText =
+    "A new fish joined your aquarium!";
+}
+
+function feedFish() {
+  for (let i = 0; i < 8; i++) {
+    const food = document.createElement("div");
+    food.innerText = "•";
+    food.style.position = "absolute";
+    food.style.color = "#ffe66d";
+    food.style.fontSize = "25px";
+    food.style.left = Math.random() * 90 + "%";
+    food.style.top = "5%";
+    aquarium.appendChild(food);
+
+    setTimeout(() => food.remove(), 4000);
+  }
+
+  document.getElementById("message").innerText =
+    "Feeding time! The fish are eating!";
+}
+
+// Create bubbles
+for (let i = 0; i < 25; i++) {
+  const bubble = document.createElement("div");
+  bubble.className = "bubble";
+  bubble.style.left = Math.random() * 100 + "%";
+  bubble.style.animationDelay = Math.random() * 7 + "s";
+  aquarium.appendChild(bubble);
+}
+
+// Start with three fish
+addFish();
+addFish();
+addFish();
+
+</script>
+
+</body>
+</html>
