@@ -90,6 +90,67 @@ button:hover {
   bottom: 5px;
   font-size: 65px;
 }
+/* AQUARIUM DAY AND NIGHT LIGHTING */
+
+.aquarium {
+    transition: background 3s ease, filter 3s ease;
+}
+
+.aquarium.night {
+    background:
+        radial-gradient(ellipse at 50% 100%, #07152f, transparent 65%),
+        linear-gradient(#020817, #06152f, #020817);
+    filter: brightness(0.65);
+}
+
+.aquarium.day {
+    background:
+        radial-gradient(ellipse at 50% 100%, #42c9ff, transparent 65%),
+        linear-gradient(#48c9ed, #08749a, #03152f);
+    filter: brightness(1.2);
+}
+/* NIGHTTIME GLOW EFFECT */
+
+.aquarium.night .fish {
+    filter: drop-shadow(0 0 12px cyan) brightness(1.4);
+    transition: filter 3s ease;
+}
+
+.aquarium.night .bubble {
+    box-shadow: 0 0 10px cyan;
+    border-color: #8ffcff;
+}
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 600px) {
+
+    body {
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 25px;
+        padding: 12px;
+    }
+
+    .aquarium {
+        width: 100%;
+        height: 60vh;
+        min-height: 320px;
+        border-radius: 14px;
+    }
+
+    .fish {
+        font-size: 30px;
+    }
+
+    button {
+    display: block;
+    width: 90%;
+    padding: 12px 14px;
+    margin: 8px auto;
+    font-size: 14px;
+}
 
 </style>
 </head>
@@ -110,12 +171,21 @@ button:hover {
 
 <button onclick="addFish()">Add Fish</button>
 <button onclick="feedFish()">Feed Fish</button>
-
+<button onclick="toggleLighting()" id="lightButton">Switch to Night</button>
 <p id="message">Your aquarium is ready!</p>
 
 <script>
 
 const aquarium = document.getElementById("aquarium");
+
+function toggleLighting() {
+    const isNight = aquarium.classList.toggle("night");
+
+    aquarium.classList.toggle("day", !isNight);
+
+    document.getElementById("lightButton").textContent =
+        isNight ? "Switch to Day" : "Switch to Night";
+}
 
 function addFish() {
   const fish = document.createElement("div");
