@@ -293,6 +293,60 @@ restoreAquarium();
 
 
 </script>
+<div id="music-player">
+  <button id="music-toggle">Play Music</button>
+  <button id="music-next">Next Song</button>
+  <input id="music-volume" type="range" min="0" max="1" step="0.01" value="0.25">
+  <span id="music-label">Sleepy Jazz Lo-Fi</span>
+</div>
 
+<audio id="aquarium-music"></audio>
+
+<script>
+const songs = [
+    "audio/track1.mp3",
+    "audio/track2.mp3",
+    "audio/track3.mp3",
+    "audio/track4.mp3"
+];
+
+let currentSong = 0;
+const player = document.getElementById("aquarium-music");
+const toggle = document.getElementById("music-toggle");
+
+player.volume = 0.25;
+player.src = songs[currentSong];
+
+toggle.onclick = async () => {
+  if (player.paused) {
+    try {
+      await player.play();
+      toggle.textContent = "Pause Music";
+    } catch (error) {
+      toggle.textContent = "Tap to Play";
+    }
+  } else {
+    player.pause();
+    toggle.textContent = "Play Music";
+  }
+};
+
+document.getElementById("music-next").onclick = () => {
+  currentSong = (currentSong + 1) % songs.length;
+  player.src = songs[currentSong];
+  player.play();
+  toggle.textContent = "Pause Music";
+};
+
+document.getElementById("music-volume").oninput = (event) => {
+  player.volume = Number(event.target.value);
+};
+
+player.onended = () => {
+  currentSong = (currentSong + 1) % songs.length;
+  player.src = songs[currentSong];
+  player.play();
+};
+</script>
 </body>
 </html>
