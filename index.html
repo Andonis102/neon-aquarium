@@ -41,17 +41,28 @@ h1 {
 }
 
 .fish {
-  position: absolute;
-  font-size: 42px;
-  animation: swim 12s linear infinite;
-  filter: drop-shadow(0 0 10px cyan);
+    position: absolute;
+    width: 75px;
+    height: auto;
+    animation: swim 12s linear infinite;
+    filter: drop-shadow(0 0 10px cyan);
+    pointer-events: none;
 }
 
+.fish img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
 @keyframes swim {
-  from { left: -100px; }
-  to { left: 110%; }
+    from {
+        left: 105%;
+    }
+    to {
+        left: -140px;
+    }
 }
-
 .bubble {
   position: absolute;
   bottom: -30px;
@@ -191,13 +202,29 @@ function addFish() {
   const fish = document.createElement("div");
   fish.className = "fish";
 
-  const fishTypes = ["🐠", "🐟", "🐡", "🦈"];
-  fish.innerText =
+  const fishTypes = [
+    { name: "Blue Tang", image: "blue-tang.png", speed: 18, size: 75 },
+    { name: "Clownfish", image: "clownfish.png", speed: 14, size: 65 },
+    { name: "Jellyfish", image: "jellyfish.png", speed: 24, size: 85 },
+    { name: "Lionfish", image: "lionfish.png", speed: 20, size: 80 },
+    { name: "Seahorse", image: "seahorse.png", speed: 22, size: 55 },
+    { name: "Shark", image: "shark.png", speed: 12, size: 115 }
+];
+  const selectedFish =
     fishTypes[Math.floor(Math.random() * fishTypes.length)];
 
-  fish.style.top = Math.random() * 70 + "%";
-  fish.style.animationDuration = (8 + Math.random() * 8) + "s";
+fish.innerHTML = `<img src="images/${selectedFish.image}" alt="${selectedFish.name}">`;
 
+fish.style.width = selectedFish.size + "px";
+fish.title = selectedFish.name;
+
+fish.style.top = Math.random() * 70 + "%";
+
+fish.style.animationDuration = selectedFish.speed + "s";
+if (["Shark", "Lionfish", "Clownfish"].includes(selectedFish.name)) {
+    fish.style.animationDirection = "reverse";
+    fish.style.transform = "scaleX(-1)";
+}
   aquarium.appendChild(fish);
   saveAquarium();
 
